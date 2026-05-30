@@ -9,7 +9,7 @@ export const profile=async(req,res)=>{
         }
         return res.status(201).json(user);
     } catch (error) {
-        console.log(error);
+        console.error(error);
         return res.status(500).json({msg:"error in get profile"})
         
         
@@ -29,7 +29,7 @@ export const doReport =async(req,res)=>{
         return res.status(201).json({msg:'report added successfully'});
         
     } catch (error) {
-        console.log("error in do report ",error);
+        console.error("error in do report ",error);
         return res.status(500).json({msg:"error in get profile"})
     }
 }
@@ -52,7 +52,7 @@ export const updateProfile = async (req, res) => {
         return res.status(201).json(user);
 
     } catch (error) {
-        console.log("Error in updateProfile: " + error);
+        console.error("Error in updateProfile: " + error);
         return res.status(500).json({ msg: "Error in updating profile" });
     }
 }

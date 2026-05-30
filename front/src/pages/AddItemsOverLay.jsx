@@ -98,7 +98,6 @@ const AddItemsOverLay = ({
         alert(createItemError);
         return;
       }
-      console.log(itemData);
       
       addItemsCards(); 
         handelClear(); 

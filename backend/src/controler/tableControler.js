@@ -4,9 +4,8 @@ export const table = async()=>{
         
         
     } catch (error) {
-        console.log("error in table");
         
-        console.log(error.msg);
+        console.error(error.msg);
         
         return res.status(500).json({msg:error});
     }

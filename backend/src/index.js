@@ -30,7 +30,6 @@ import {connectDB} from "./library/db.js";
 connectDB();    
 if(process.env.NODE_ENV !=='production'){
 app.use(cors({origin: 'http://localhost:5173',credentials: true,}));
-
 }
 app.use(cookieParser());
 app.use(express.json());
@@ -45,14 +44,14 @@ app.use("/api/notifications", notificationRoute);
 app.use("/api/admin", adminRoute);
 // console.log(__dirname);
 
-if(process.env.NODE_ENV==='production'){
-    app.use(express.static(path.join(__dirname,"../front/dist")));
-    app.get("*", (req,res)=>{
-        res.sendFile(path.resolve(__dirname,"../front","dist", "index.html"));
-    })
-    // console.log('done yo');
+// if(process.env.NODE_ENV==='production'){
+//     app.use(express.static(path.join(__dirname,"../front/dist")));
+//     app.get("*", (req,res)=>{
+//         res.sendFile(path.resolve(__dirname,"../front","dist", "index.html"));
+//     })
+//     // console.log('done yo');
     
-}
+// }
 
 
 server.listen(Port, () => {

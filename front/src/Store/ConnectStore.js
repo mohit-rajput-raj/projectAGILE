@@ -35,7 +35,6 @@ export const useConnectStore = create((set, get) => ({
         try {
             set({ ToggleFollowingLoading: true, followRequestError: null });
             const res = await axiosApi.post(`/connections/toggleFollow/${userId}`);
-            console.log(res);
            
         } catch (error) {
             console.error("Error in sendFollowRequest store:", error);
@@ -49,7 +48,6 @@ export const useConnectStore = create((set, get) => ({
         try {
             set({ToggleFollowingLoading: true, unfollowRequestError: null });
             const res = await axiosApi.post(`/connections/toggleFollow/${userId}`);
-            console.log(res);
             
         } catch (error) {
             console.error("Error in sendUnfollowRequest store:", error);

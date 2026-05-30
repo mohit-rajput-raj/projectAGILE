@@ -14,7 +14,6 @@ export const createChallenge = async (req, res) => {
         
         
     } catch (error) {
-        console.log("error in createChallenge",{error});
         
         return res.status(500).json({msg: error.message});
     }
@@ -28,7 +27,6 @@ export const getAllChallenges = async (req, res) => {
         
         
     } catch (error) {
-        console.log("error in getAllChallenges",{error});
         
         return res.status(500).json({msg: error.message});
     }
@@ -46,7 +44,6 @@ export const deleteChallenge = async (req, res) => {
         
         
     } catch (error) {
-        console.log("error in deleteChallenge",{error});
         
         return res.status(500).json({msg: error.message});
     }

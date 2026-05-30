@@ -49,7 +49,6 @@ export const toggleFavroute = async (req, res) => {
     try {
         const userId = req.user._id;
         const { routeId } = req.body;
-        console.log(routeId,"routeId");
         
         const user = await User.findById(userId);
         if (!user) {
@@ -68,7 +67,7 @@ export const toggleFavroute = async (req, res) => {
             return res.status(200).json({ msg: "Favroute saved successfully" });
         }
     } catch (error) {
-        console.log("error in toggleFavroute", { error });
+        console.error("error in toggleFavroute", { error });
         res.status(500).json({ msg: error.message });
     }
 };

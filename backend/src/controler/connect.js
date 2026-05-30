@@ -5,7 +5,6 @@ import { Notification } from "../models/notificationModel.js";
 
 export const toggleFollow = async (req, res) => {
     try {
-		console.log("toggleFollow controller");
 		
         const { userId } = req.params;
         const myId = req.user?._id; 
@@ -237,10 +236,8 @@ export const getConnectionRequests = async (req, res) => {
 export const isRequestPending = async (req, res) => {
 	try {
 		const userId = req.user._id;
-		console.log("Extracted userId:", req.params.userId);
 
-		// const requests = await ConnectionRequest.findById({ sender: userId,recipient:req.params.userId, status: "pending" });
-		// console.log(requests);
+
 		
 		return res.json();
 	} catch (error) {

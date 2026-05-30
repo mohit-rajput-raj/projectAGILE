@@ -27,13 +27,13 @@ const Login = () => {
   
   
   const handleSubmit = async (e) => {
-    e.preventDefault();
+    e.preventDefault();  
     try {
       const res = await login(logindata);
       
 
     } catch (error) {
-      console.log(error);
+      console.error(error);
       
     }
     setLogindata({

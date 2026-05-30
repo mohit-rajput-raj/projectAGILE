@@ -21,7 +21,7 @@ export const createPost = async (req, res) => {
         
         
     } catch (error) {
-        console.log(error);
+        console.error(error);
         
     }
 }
@@ -53,7 +53,7 @@ export const deletePost = async (req, res) => {
         return res.status(201).json({msg:"Post deleted"});
         
     } catch (error) {
-        console.log(error);
+        console.error(error);
         return res.status(500).json({msg:error.message});
     }
 }

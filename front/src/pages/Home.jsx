@@ -52,8 +52,8 @@ const Home = () => {
       <div className="dashConItem">
         <div className="item1">
           <div className="item1Con CosCard min-h-screen w-screen">
-            <aside className="dashAside1 CosCard">
-              <div className="suggestedBar">
+            <aside className="dashAside1 CosCard backdrop-blur-sm ">
+              <div className="suggestedBar  ">
                 <h6 className="text-3xl">Suggested Shops</h6>
               </div>
               <div className="suggestedPf">
@@ -70,7 +70,7 @@ const Home = () => {
               </div>
             </aside>
 
-            <main className="dashMain w-full">
+            <main className="dashMain w-full  backdrop-blur-xs bg-white/10">
               <div className="h-12 w-full rounded-2xl CosCard center padl-12">
                 <div className="p-5 flex gap-4 w-full ml-12">
                   <div className="center searchIcon w-12 h-10">
@@ -107,7 +107,7 @@ const Home = () => {
               </div>
             </main>
 
-            <aside className="dashAside2 CosCard">
+            <aside className="dashAside2 CosCard  backdrop-blur-sm">
               <h6 className="dashRec">People you might know</h6>
               {suggestedConnections?.map((user, index) => (
                 <div key={index} className="flex items-center p-2 text-gray-600 hover:bg-blue-100 cursor-pointer">

@@ -40,7 +40,6 @@ const History = () => {
   useEffect(()=>{
     getHistory();
   },[])
-  console.log(getHistoryData);
   
   return (
     <div className="dashCon">

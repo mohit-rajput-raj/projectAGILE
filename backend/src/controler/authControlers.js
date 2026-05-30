@@ -24,7 +24,6 @@ export const updatePfp = async (req, res) => {
         if (shopname?.trim()) updateData.shopname = shopname.trim();
 
         if (profilePic) {
-            console.log("Uploading profile picture to Cloudinary...");
             try {
                 // if (user.profile?.pic) {
                 //     await cloudinary.uploader.destroy(user.profile.pic);
@@ -40,7 +39,6 @@ export const updatePfp = async (req, res) => {
         }
 
         if (bannerImg) {
-            console.log("Uploading banner image to Cloudinary...");
             try {
                 // if (user.profile?.bannerImg) {
                 //     await cloudinary.uploader.destroy(user.profile.bannerImg);

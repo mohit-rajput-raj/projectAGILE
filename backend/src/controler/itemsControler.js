@@ -60,7 +60,7 @@ export const getAllItems = async (req, res) => {
     const items = await Item.find({ _id: { $in: user.items } });
     return res.status(200).json(items);
   } catch (error) {
-    console.log("error in getItems", { error });
+    console.error("error in getItems", { error });
     return res.status(500).json({ msg: error.message });
   }
 };
@@ -71,7 +71,7 @@ export const getItem = async (req, res) => {
     const item = await Item.findById(id);
     return res.status(200).json(item);
   } catch (error) {
-    console.log("error in getItem", { error });
+    console.error("error in getItem", { error });
     return res.status(500).json({ msg: error.message });
   }
 };
@@ -86,7 +86,7 @@ export const setRating = async (req, res) => {
     await item.save();
     return res.status(200).json(item);
   } catch (error) {
-    console.log("error in setRating", { error });
+    console.error("error in setRating", { error });
     return res.status(500).json({ msg: error.message });
   }
 };
@@ -97,7 +97,7 @@ export const deleteItem = async (req, res) => {
     const item = await Item.findByIdAndDelete(id);
     return res.status(200).json({ msg: "Item deleted" });
   } catch (error) {
-    console.log("error in deleteItem", { error });
+    console.error("error in deleteItem", { error });
     return res.status(500).json({ msg: error.message });
   }
 };
@@ -116,7 +116,7 @@ export const updateItem = async (req, res) => {
     await item.save();
     return res.status(200).json(item);
   } catch (error) {
-    console.log("error in editItem", { error });
+    console.error("error in editItem", { error });
     return res.status(500).json({ msg: error.message });
   }
 };

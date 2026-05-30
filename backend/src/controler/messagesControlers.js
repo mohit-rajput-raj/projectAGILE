@@ -72,7 +72,7 @@ export const getMessages = async(req,res)=>{
         return res.status(200).json({messages});
         
     } catch (error) {
-        console.log("error in getMessages",{error});
+        console.error("error in getMessages",{error});
         
         return res.status(500).json({msg: error.message});
 
@@ -123,7 +123,7 @@ export const getSideBarUsers = async (req, res) => {
         return res.status(200).json(users);
         
     } catch (error) {
-        console.log("error in getSideBarUsers:",error);
+        console.error("error in getSideBarUsers:",error);
         return res.status(500).json({msg:error.message});
         
     }

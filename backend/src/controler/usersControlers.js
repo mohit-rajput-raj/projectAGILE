@@ -124,7 +124,6 @@ export const doReport = async (req, res) => {
 	 
 	  user.reports.push(req.user._id);
 	  await user.save(); 
-	  console.log("Report added successfully");
 	  
 	  return res.status(201).json({ msg: "Report added successfully" });
   

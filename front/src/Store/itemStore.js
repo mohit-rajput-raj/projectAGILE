@@ -14,7 +14,6 @@ export const useItemStore = create((set,get)=>({
     
     createItem:async(formData)=>{
         try {
-            console.log("mohit");
             
             set({addItemsLoading:true,createItemError:null});
             const res = await axiosApi.post('/dashboard/createItem',formData,{
@@ -25,7 +24,7 @@ export const useItemStore = create((set,get)=>({
             set({item:res.data});
             return res.data;
         } catch (error) {
-            console.log('error in createItem store:', error);
+            console.error('error in createItem store:', error);
             set({ createItemError: 'Failed to create item.' });
             return null;
         }finally{
@@ -36,9 +35,8 @@ export const useItemStore = create((set,get)=>({
         try {
            set({itemDeleting:true,itemError:null});
             const res = await axiosApi.delete(`/dashboard/deleteItem/${id}`);
-            console.log(res);
         } catch (error) {
-            console.log('error in deleteItem store:', error);
+            console.error('error in deleteItem store:', error);
             set({ itemError: 'Failed to delete item.' });
             
         }finally{
@@ -51,7 +49,7 @@ export const useItemStore = create((set,get)=>({
             const res = await axiosApi.get(`/dashboard/getAllItems`);
             set({item:res.data});
         } catch (error) {
-            console.log('error in getItem store:', error);
+            console.error('error in getItem store:', error);
             set({ itemError: 'Failed to get item.' });
             
         }finally{

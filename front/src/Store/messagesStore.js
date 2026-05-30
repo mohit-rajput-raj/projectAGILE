@@ -14,7 +14,7 @@ export const useMessagesStore = create((set, get) => ({
       set({ messages: res.data.messages });
       // console.log(res.data.messages);
     } catch (error) {
-      console.log('error in getMessages store:', error);
+      console.error('error in getMessages store:', error);
       set({ messagesError: 'Failed to load messages.' });
     } finally {
       set({ messagesLoading: false });
@@ -54,9 +54,8 @@ export const useMessagesStore = create((set, get) => ({
     try {
       set({ deleteMessageLoading: true, error: null });
       const res = await axiosApi.delete(`/messages/deleteMessage/${id}`);
-      console.log(res);
     } catch (error) {
-      console.log('error in deleteMessage store:', error);
+      console.error('error in deleteMessage store:', error);
       set({ error: 'Failed to delete message.' });
     } finally {
       set({ deleteMessageLoading: false });
@@ -69,9 +68,8 @@ export const useMessagesStore = create((set, get) => ({
     try {
       set({ updateMessageLoading: true, error: null });
       const res = await axiosApi.put(`/messages/updateMessage/${id}`, data);
-      console.log(res);
     } catch (error) {
-      console.log('error in updateMessage store:', error);
+      console.error('error in updateMessage store:', error);
       set({ error: 'Failed to update message.' });
     } finally {
       set({ updateMessageLoading: false });
@@ -86,10 +84,9 @@ export const useMessagesStore = create((set, get) => ({
       const res = await axiosApi.get(`/messages/getSideBarUsers`);
       set({ sideBarUsers: res.data });
       set({ selectedUser: null });
-      console.log(sideBarUsers);
 
     } catch (error) {
-      console.log('Error in getSideBarUsers store:', error);
+      console.error('Error in getSideBarUsers store:', error);
       set({ sideBarUsersError: 'Failed to load sidebar users.' });
     } finally {
       set({ sideBarUsersLoading: false });

@@ -7,7 +7,6 @@ import {Hist} from '../models/historycardModel.js'
 
 export const setDelivered= async (req, res) => {
   try {
-    console.log("setDelivered");
     
     const id = req.params.id;
     const order = await Orders.findByIdAndUpdate(id, { orderStatus: "delivered" }, { new: true });
@@ -115,12 +114,10 @@ export const deleteHistory = async (req, res) => {
 
 export const deleteAsk = async (req, res) => {
   const { id } = req.params;
-  console.log(id);
   
   try {
     const order = await Orders.findById(id);
     if (!order) {
-      console.log("Order not found");
       return res.status(404).json({ msg: "Order not found" });
     }
 
@@ -137,7 +134,7 @@ export const deleteAsk = async (req, res) => {
 
     return res.status(200).json(updatedOrder);
   } catch (error) {
-    console.log("error in deleteAsk", error);
+    console.error("error in deleteAsk", error);
     res.status(500).json({ msg: error.message });
   }
 };
@@ -190,7 +187,7 @@ export const makeReject = async (req, res) => {
 
     return res.status(200).json({ msg: "Notification rejected successfully" });
   } catch (error) {
-    console.log("Error in makeReject", error);
+    console.error("Error in makeReject", error);
     res.status(500).json({ msg: "Internal Server Error" });
   }
 };
@@ -230,7 +227,7 @@ export const makeAccept = async (req, res) => {
 
     return res.status(200).json(updatedOrder);
   } catch (error) {
-    console.log("error in makeAccept", error);
+    console.error("error in makeAccept", error);
     res.status(500).json({ msg: error.message });
   }
 };
@@ -299,12 +296,12 @@ export const getWaitingOrders = async (req, res) => {/////////////////////////
   
     return res.status(200).json(orders);
   } catch (error) {
-    console.log("error in getAllOrders", { error });
+    console.error("error in getAllOrders", { error });
     res.status(500).json({ msg: error.message });
   }
 };
 function sdf(){
-  console.log("antimatter");
+  console.error("antimatter");
   
 }
 export const getWaitingOrdersforMaker = async (req, res) => {
@@ -322,7 +319,7 @@ export const getWaitingOrdersforMaker = async (req, res) => {
   
     return res.status(200).json(orders);
   } catch (error) {
-    console.log("error in getAllOrders", { error });
+    console.error("error in getAllOrders", { error });
     res.status(500).json({ msg: error.message });
   }
 };
@@ -342,7 +339,7 @@ export const getUnDeployedOrders = async (req, res) => {////////////////////////
   
     return res.status(200).json(orders);
   } catch (error) {
-    console.log("error in getAllOrders", { error });
+    console.error("error in getAllOrders", { error });
     res.status(500).json({ msg: error.message });
   }
 };
@@ -399,13 +396,13 @@ export const getDeployedOrders = async (req, res) => {//////////////////////////
     
     res.status(200).json(orders);
   } catch (error) {
-    console.log("error in getAllOrders", { error });
+    console.error("error in getAllOrders", { error });
     res.status(500).json({ msg: error.message });
   }
 };
 export const AddToDo = async (req, res) => {//////////////////////////
   
-  console.log("enter totdo");
+  console.error("enter totdo");
   
   try {
     const order = await Orders.findByIdAndUpdate(req.params.id,{
@@ -420,16 +417,16 @@ export const AddToDo = async (req, res) => {//////////////////////////
     ); 
     res.status(200).json(order);
   } catch (error) {
-    console.log("error in AddToDo", { error });
+    console.error("error in AddToDo", { error });
     res.status(500).json({ msg: error.message });
   }
 };
 
 export const getDeployedOrdersForMaker = async (req, res) => {//////////////////////////
   const userId = req.user._id;
-  console.log(userId);
+  console.error(userId);
   
-  console.log(Date.now());
+  console.error(Date.now());
   
   try {
     const orders = await Orders.find({
@@ -446,7 +443,7 @@ export const getDeployedOrdersForMaker = async (req, res) => {//////////////////
     
     res.status(200).json(orders);
   } catch (error) {
-    console.log("error in getAllOrders", { error });
+    console.error("error in getAllOrders", { error });
     res.status(500).json({ msg: error.message });
   }
 };
@@ -459,7 +456,7 @@ export const getOrder = async (req, res) => {
       return res.status(400).json({ msg: "Order ID is required" });
     }
 
-    console.log(`Fetching order with ID: ${id}`);
+    console.error(`Fetching order with ID: ${id}`);
 
     const order = await Orders.findOne({ orderId: id })
       .populate('orderBuilder', 'username email')
@@ -489,7 +486,7 @@ export const deleteFromCreation = async (req,res)=>{
     const order = await Orders.findByIdAndDelete(id);
     res.status(200).json(order);
   } catch (error) {
-    console.log("error in deleteFromCreation", { error });
+    console.error("error in deleteFromCreation", { error });
     res.status(500).json({ msg: error.message });
   }
 }
@@ -512,7 +509,7 @@ export const deleteOrder = async (req, res) => {////////////////////
     ); 
     res.status(200).json(order);
   } catch (error) {
-    console.log("error in deleteOrder", { error });
+    console.error("error in deleteOrder", { error });
     res.status(500).json({ msg: error.message });
   }
 };
@@ -531,7 +528,7 @@ export const updateOrder = async (req, res) => {
     ); 
     res.status(200).json(order);
   } catch (error) {
-    console.log("error in updateOrder", { error });
+    console.error("error in updateOrder", { error });
     res.status(500).json({ msg: error.message });
   }
 };
@@ -583,7 +580,7 @@ export const deployOrder = async (req, res) => {
     await User.findByIdAndUpdate(personId, {
       $push: { undOrders: orderId },
     });
-    console.log(userId);
+    console.error(userId);
     
     const notification = await Notification.create({
       sender: userId,
@@ -596,7 +593,7 @@ export const deployOrder = async (req, res) => {
     await User.findByIdAndUpdate(personId, {
       $push: { "profile.notifications": notification._id },
     }, { new: true });
-    console.log("all good");
+    console.error("all good");
     const history = new HistoryCard({
 
     })

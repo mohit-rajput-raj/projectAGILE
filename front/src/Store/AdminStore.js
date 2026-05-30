@@ -7,7 +7,7 @@ export const useAdminStore = create((set,get)=>({
             const res = await axiosApi.get('/admin/getReports');
             set({ reports: res.data });
           } catch (error) {
-            console.log("Error in getReports store:", error);
+            console.error("Error in getReports store:", error);
             set({ reportsError: "Failed to load reports." });
           }
     },
@@ -20,7 +20,7 @@ export const useAdminStore = create((set,get)=>({
           const res = await axiosApi.post(`/admin/banUser/${userId}`);
           
         } catch (error) {
-          console.log("Error in bannUser store:", error);
+          console.error("Error in bannUser store:", error);
           set({ bannUserError: "Failed to ban user." });
         }finally{
             set({banningLoading:false});
@@ -33,7 +33,7 @@ export const useAdminStore = create((set,get)=>({
             const res = await axiosApi.put(`/admin/bannImediate/${userId}`);
             
           } catch (error) {
-            console.log("Error in bannUser store:", error);
+            console.error("Error in bannUser store:", error);
             set({ bannUserError: "Failed to ban user." });
           }
     },
@@ -45,7 +45,7 @@ export const useAdminStore = create((set,get)=>({
             const res= await axiosApi.get(`/admin/getAllUses`);
             set({users:res.data});
           } catch (error) {
-            console.log("Error in getAllUses store:", error);
+            console.error("Error in getAllUses store:", error);
             set({ bannUserError: "Failed to ban user." });
           }finally{
             set({usersLoading:false});

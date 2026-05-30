@@ -69,7 +69,7 @@ export const useHomeStore = create((set) => ({
     try {
       const res = await axiosApi.put(`/user/removeContact/${userId}`);
     } catch (error) {
-      console.log(error);
+      console.error(error);
     }finally{
       set({removingFromContacts:false});
     }

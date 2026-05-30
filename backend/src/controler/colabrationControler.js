@@ -5,7 +5,7 @@ export const getAllColabration = async (req, res) => {
         const colabration = await Colabration.find();
         res.status(200).json(colabration);
     } catch (error) {
-        console.log("error in getAllColabration", { error });
+        console.error("error in getAllColabration", { error });
         res.status(500).json({ msg: error.message });
     }
 };
@@ -16,7 +16,7 @@ export const getColabration = async (req, res) => {
         const colabration = await Colabration.findById(id);
         res.status(200).json(colabration);
     } catch (error) {
-        console.log("error in getColabration", { error });
+        console.error("error in getColabration", { error });
         res.status(500).json({ msg: error.message });
     }
 };
@@ -30,7 +30,7 @@ export const updateColabration = async (req, res) => {
         await colabration.save();
         res.status(200).json(colabration);
     } catch (error) {
-        console.log("error in updateColabration", { error });
+        console.error("error in updateColabration", { error });
         res.status(500).json({ msg: error.message });
     }
 };
@@ -40,7 +40,7 @@ export const deleteColabration = async (req, res) => {
         const colabration = await Colabration.findByIdAndDelete(id);
         res.status(200).json(colabration);
     } catch (error) {
-        console.log("error in deleteColabration", { error });
+        console.error("error in deleteColabration", { error });
         res.status(500).json({ msg: error.message });
     }
 };

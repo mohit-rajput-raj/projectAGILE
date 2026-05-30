@@ -55,7 +55,6 @@ export const getBanned =async (req,res)=>{
 
 export const getReports = async (req, res) => {
     try {
-        console.log("fimding");
         const reports = await User.find({
             acountType:"user",
             reports: { $exists: true, $ne: [] }

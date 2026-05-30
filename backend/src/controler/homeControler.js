@@ -29,7 +29,7 @@ export const getSuggestedConnections = async (req, res) => {
 
     res.status(200).json(suggestions);
   } catch (error) {
-    console.log("error in getSuggestedConnections", { error });
+    console.error("error in getSuggestedConnections", { error });
     return res.status(500).json({ msg: error.message });
   }
 };
