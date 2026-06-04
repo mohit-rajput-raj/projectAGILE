@@ -85,19 +85,13 @@ const NAV = () => {
             </button>
             {location.pathname.startsWith("/dashboard") && (
               <div className="dLeft ">
-                {/* <div className="dLeftTop center ">someItems</div> */}
                 <div className="dLeftBottom trdcard">
-                  {handelMenu? (menu2.map((itm, i) => (
+                  {(handelMenu() ? menu2 : menu1).map((itm, i) => (
                     <div key={i}>
-                      <div className={`menuItems1 center `}   onClick={() => {navigate(itm.rout);setRe(!re)}}>{itm.name}</div>
+                      <div className={`menuItems1 center`} onClick={() => {navigate(itm.rout);setRe(!re)}}>{itm.name}</div>
                       <hr />
                     </div>
-                  ))) :  (menu1.map((itm, i) => (
-                    <div key={i}>
-                      <div className={`menuItems1 center `}   onClick={() =>{ navigate(itm.rout);setRe(!re)}}>{itm.name}</div>
-                      <hr />
-                    </div>
-                  )))}
+                  ))}
                 </div>
               </div>
               )}
@@ -265,7 +259,7 @@ const NAVadmin = () => {
           <div className="flex items-center justify-between  h-16 w-screen">
             <div className="flex items-center w-1/2">
               <button
-                onClick={() =>{ navigate("/");s}}
+                onClick={() => navigate("/")}
                 className="p-2 hover:bg-gray-700 rounded-full transition-colors"
               >
                 <FaHome className="w-6 h-6" />
@@ -316,7 +310,7 @@ const NAVadmin = () => {
                     <div className="pdropCon" onMouseOver={() => setProDrop(true)}>
                     <div className="pdrop" >
                       <div className="flex justify-center items-center optn">
-                      <a onClick={()=>{navigate("/profile/" + currUser?.username);setRe(!re)}} className="logoutb">view profile</a>
+                      <a onClick={()=>{navigate("/profile/" + currUser?.username)}} className="logoutb">view profile</a>
                       </div>
                       <hr />
                       <div className="flex justify-center items-center optn">

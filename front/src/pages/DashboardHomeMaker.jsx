@@ -43,12 +43,12 @@ const DashboardHomeMaker = () => {
                   <input type="text" placeholder="serach person" name="filter" className="rounded-3xl bg-zinc-300 border-none focus:outline-none inputFilter" />
                 </div>
                 <div className="flex justify-evenly">
-                  {[orderStatus2.map((itm,i)=>(
+                  {orderStatus2.map((itm,i)=>(
                     
                     <div key={i} className="w-full">
                     <button className={`dNavBtn center ${selectedStatus===itm && 'text-blue-400'}`} onClick={()=>{setIdd(i);setSelectedStatus(itm)}}>{itm}</button>
                   </div>
-                  ))]}
+                  ))}
                 </div>
                 <div style={{maxHeight:"200vh"}} className="overflow-y-scroll w-full  flex flex-col gap-2 ">
                   {getDeployedOrdersForMakerLoading ? <div>Loading...</div> : (filteredOrders?.map((order,i) => (
@@ -93,7 +93,7 @@ const DashboardHomeMaker = () => {
                       <h2 className="text-2xl">TODO challenges</h2>
                       <div className="w-full">
                         {[1, 2, 3, 4, 5].map((item) => (
-                          <TODOOrdercard />
+                          <TODOOrdercard key={item} />
                         ))}
                       </div>
                     </div>

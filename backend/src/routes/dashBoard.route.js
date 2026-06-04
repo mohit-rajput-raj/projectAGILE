@@ -49,7 +49,7 @@ router.put("/deleteAsk/:id", protectRoute, deleteAsk);
 router.put("/deleteFromCreation/:id", protectRoute, deleteFromCreation);
 
 router.post("/makeAccept", protectRoute, makeAccept);
-router.post("/makeReject/:id", protectRoute, makeReject);
+router.put("/makeReject/:id", protectRoute, makeReject);
 /////////////////////////////////////////////////////////////////////////////////////////////////
 
 router.get(
@@ -65,8 +65,8 @@ router.get("/getSaved", protectRoute, getSaved);
 router.post("/toggleFavroute", protectRoute, toggleFavroute);
 
 router.get("/getHistory", protectRoute, getHistory);
-router.post("/addHistory/:id", protectRoute, addHistory);
-router.post("/deleteHistory/:id",protectRoute,deleteHistory);
+router.put("/addHistory/:id", protectRoute, addHistory);
+router.delete("/deleteHistory/:id",protectRoute,deleteHistory);
 
 router.post("/setDelivered/:id", protectRoute, setDelivered);
 export default router;

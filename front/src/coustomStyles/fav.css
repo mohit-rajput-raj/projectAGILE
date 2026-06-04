@@ -15,7 +15,6 @@
     height: 100%;
     border: 1px solid rgb(255, 255, 255);
     border-radius: 13px;
-    backdrop-filter: var();
     box-shadow: var(--card-shadow);
     backdrop-filter: var(--back-Drop);
 }

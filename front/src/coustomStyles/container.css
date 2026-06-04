@@ -11,10 +11,10 @@
     width: 100vw;
 }
 .dashConItem{
-    width: calc(100vw-2px);
+    width: calc(100vw - 2px);
 }
 .item1{
-    width: calc(100vw-4px);
+    width: calc(100vw - 4px);
     /* position: fixed; */
     /* overflow-y: scroll; */
 

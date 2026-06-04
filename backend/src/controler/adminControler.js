@@ -42,7 +42,7 @@ export const banUser = async (req, res) => {
 
 export const getBanned =async (req,res)=>{
     try {
-        const banned = await User.find({profile:{isBanned:true}});
+        const banned = await User.find({"profile.isBanned": true});
 
 
         return res.json({ banned});
