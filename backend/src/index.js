@@ -23,13 +23,14 @@ import homeRoute from "./routes/home.rout.js";
 import userRoute from "./routes/user.route.js";
 import connectionsRoute from "./routes/connections.route.js";
 import notificationRoute from "./routes/notification.route.js";
+import postsRoute from "./routes/posts.route.js";
 // import profile from "./routes/profile.rout.js";
 dotenv.config();
 const Port = process.env.PORT || 3000;
 import {connectDB} from "./library/db.js";
 connectDB();    
 if(process.env.NODE_ENV !=='production'){
-app.use(cors({origin: 'http://localhost:5173',credentials: true,}));
+app.use(cors({origin: process.env.FRONT_URL,credentials: true,}));
 }
 app.use(cookieParser());
 app.use(express.json());
@@ -42,6 +43,7 @@ app.use("/api/user",userRoute );
 app.use("/api/connections", connectionsRoute);
 app.use("/api/notifications", notificationRoute);
 app.use("/api/admin", adminRoute);
+app.use("/api/posts", postsRoute);
 // console.log(__dirname);
 
 // if(process.env.NODE_ENV==='production'){

@@ -43,7 +43,7 @@ export const getHistory = async (req, res) => {
       .select("profile.history")
       .populate({
         path: 'profile.history',
-        model: 'Order' 
+        model: 'hist' 
       });
 
     if (!user) {
@@ -71,9 +71,16 @@ export const addHistory = async (req, res) => {
       return res.status(404).json({ message: "Order not found" });
     }
 
+    const history = await Hist.create({
+      caption: order.caption,
+      description: "order added to history",
+      orderId: order.orderId,
+      orderStatus: order.orderStatus,
+      orderPaid: order.orderPaid || false
+    });
     const user = await User.findByIdAndUpdate(
       req.user._id,
-      { $push: { "profile.history": order._id } },
+      { $push: { "profile.history": history._id } },
       { new: true } 
     ); 
 
@@ -407,12 +414,23 @@ export const AddToDo = async (req, res) => {//////////////////////////
   try {
     const order = await Orders.findByIdAndUpdate(req.params.id,{
       orderStatus: "running"
-    });
+    }, { new: true });
     
-    await order.save();
+    if (!order) {
+      return res.status(404).json({ msg: "Order not found" });
+    }
+
+    const history = await Hist.create({
+      caption: order.caption,
+      description: "order status changed to running",
+      orderId: order.orderId,
+      orderStatus: "running",
+      orderPaid: order.orderPaid || false
+    });
+
     await User.findByIdAndUpdate(
       order.orderBuilder,
-      { $push: { "profile.history": order._id } },
+      { $push: { "profile.history": history._id } },
       { new: true } 
     ); 
     res.status(200).json(order);
@@ -520,10 +538,21 @@ export const updateOrder = async (req, res) => {
     const data = req.body;
     const order = await Orders.findByIdAndUpdate(id, data, { new: true });
 
-    await order.save();
+    if (!order) {
+      return res.status(404).json({ msg: "Order not found" });
+    }
+
+    const history = await Hist.create({
+      caption: order.caption,
+      description: "order updated",
+      orderId: order.orderId,
+      orderStatus: order.orderStatus,
+      orderPaid: order.orderPaid || false
+    });
+
     await User.findByIdAndUpdate(
       order.orderBuilder,
-      { $push: { "profile.history": order._id } },
+      { $push: { "profile.history": history._id } },
       { new: true } 
     ); 
     res.status(200).json(order);
@@ -594,12 +623,16 @@ export const deployOrder = async (req, res) => {
       $push: { "profile.notifications": notification._id },
     }, { new: true });
     console.error("all good");
-    const history = new HistoryCard({
-
-    })
+    const history = await Hist.create({
+      caption: order.caption,
+      description: `order assigned to user ${person.username}`,
+      orderId: order.orderId,
+      orderStatus: "waiting",
+      orderPaid: order.orderPaid || false
+    });
     await User.findByIdAndUpdate(
       order.orderBuilder,
-      { $push: { "profile.history": order._id } },
+      { $push: { "profile.history": history._id } },
       { new: true } 
     ); 
     

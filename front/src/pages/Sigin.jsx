@@ -2,11 +2,12 @@ import React, { useEffect, useState } from "react";
 import "./style.css";
 import { useAuthStore } from "../Store/AuthStore";
 import { Link } from "react-router-dom";
+// react-phone-input-2 exports a named component — use default correctly
 import PhoneInput from "react-phone-input-2";
 import "react-phone-input-2/lib/style.css";
 
 const Sign = () => {
-  const { register ,registerError} = useAuthStore();
+  const { register, registerError, isSign } = useAuthStore();
   const [regdata, setregdata] = useState({
     username: "",
     email: "",
@@ -15,18 +16,17 @@ const Sign = () => {
     confirmPassword: "",
     role: "",
   });
+
   useEffect(() => {
     if (registerError) {
-      alert("Invalid Credentials or user already exist");
+      alert("Invalid Credentials or user already exists");
     }
   }, [registerError]);
+
   const handelChange = (e) => {
     e.preventDefault();
     const { name, value } = e.target;
-    setregdata((data) => ({
-      ...data,
-      [name]: value,
-    }));
+    setregdata((data) => ({ ...data, [name]: value }));
   };
 
   const handelSumbit = async (e) => {
@@ -39,24 +39,21 @@ const Sign = () => {
   };
 
   return (
-    <div className=" w-screen flex justify-center">
-      <div className="container ">
-        <header className=" header ">
+    <div className="w-screen flex justify-center">
+      <div className="container">
+        <header className="header">
           <h1>Bake2Biz</h1>
         </header>
 
-        {/* Image Section */}
         <div className="flex">
           <div className="image-container">
             <div>
-              {/* <h1>HEY YOUR WELCOME</h1> */}
-              
-            <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Magnam, beatae.</p>
-            <div className="image"></div>
+              <p>Connect home makers with the best vendors in your city.</p>
+              <div className="image"></div>
             </div>
           </div>
 
-          <main className="form-container  ">
+          <main className="form-container">
             <form
               id="registerForm"
               onSubmit={handelSumbit}
@@ -75,7 +72,7 @@ const Sign = () => {
                 required
               />
 
-              <label htmlFor="username">Username</label>
+              <label htmlFor="regusername">Username</label>
               <input
                 type="text"
                 id="regusername"
@@ -109,13 +106,21 @@ const Sign = () => {
               />
 
               <label htmlFor="regPhone">Phone Number</label>
-              <PhoneInput
-                country={"in"}
-                //enableSearch={true}
-                value={regdata.phone}
-                name="phone"
-                onChange={(phone) => setregdata((data) => ({ ...data, phone }))}
-              />
+              <div className="w-full mb-2">
+                {(() => {
+                  const PhoneInputComp = PhoneInput.default || PhoneInput;
+                  return (
+                    <PhoneInputComp
+                      country={"in"}
+                      value={regdata.phone}
+                      onChange={(phone) =>
+                        setregdata((data) => ({ ...data, phone }))
+                      }
+                      inputStyle={{ width: "100%" }}
+                    />
+                  );
+                })()}
+              </div>
 
               <label htmlFor="regRole">Select Your Role</label>
               <select
@@ -128,21 +133,19 @@ const Sign = () => {
                 <option value="">Choose Role</option>
                 <option value="homemaker">Home-Maker</option>
                 <option value="shopowner">Shop Owner</option>
-                {/* <option value="admin">Admin</option> */}
               </select>
 
               <div className="links">
-                
                 <Link to="/login">Already have an account?</Link>
               </div>
 
-              <button type="submit" className="btn">
-                Register
+              <button type="submit" className="btn" disabled={isSign}>
+                {isSign ? "Registering..." : "Register"}
               </button>
             </form>
           </main>
           <footer className="footer">
-            <p>&copy; 2025 MyCollab. All rights reserved.</p>
+            <p>&copy; 2025 Bake2Biz. All rights reserved.</p>
           </footer>
         </div>
       </div>

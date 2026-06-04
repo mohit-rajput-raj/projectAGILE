@@ -24,7 +24,7 @@ const PlacedOrderCard = ({rating,order}) => {
     const {currUser} = useAuthStore();
     const navigate = useNavigate();
     const {deleteAsk,getWaitingOrders,getDeployedOrdersForMaker,deleteAskLoading,toggleFavroute,toggleFavrouteLoading} = useDashBoardStore();
-    const [isBookmarked, setIsBookmarked] = React.useState(currUser.saved.includes(order._id));
+    const [isBookmarked, setIsBookmarked] = React.useState(currUser?.saved?.includes(order._id) || false);
     const handelSave = async()=>{
         try {
             await toggleFavroute(order._id);
@@ -80,7 +80,7 @@ const FAVPlacedOrderCard = ({rating,order}) => {
     const {currUser} = useAuthStore();
     const navigate = useNavigate();
     const {deleteAsk,getWaitingOrders,getDeployedOrdersForMaker,deleteAskLoading,toggleFavroute,toggleFavrouteLoading} = useDashBoardStore();
-    const [isBookmarked, setIsBookmarked] = React.useState(currUser.saved.includes(order._id));
+    const [isBookmarked, setIsBookmarked] = React.useState(currUser?.saved?.includes(order._id) || false);
     const handelSave = async()=>{
         try {
             await toggleFavroute(order._id);

@@ -64,10 +64,9 @@ const WaitingOrdercard = ({order,deployOrder,setDeployOrder,setDeployOrderId}) =
 import { CgDetailsMore } from "react-icons/cg";
 
 const TODOOrdercard = ({order}) => {
-  if(order.orderStatus !=='pending')return;
+  if(!order) return null;
+  if(order.orderStatus !== 'pending') return null;
   const {AddToDo,AddToDoLoading,AddToDoError,AddToDoData,getDeployedOrdersForMaker} = useDashBoardStore();
- 
-  if(!order)return;
   const navigate = useNavigate();
   // useEffect(()=>{
   //   getDeployedOrdersForMaker();

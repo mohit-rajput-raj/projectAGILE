@@ -223,7 +223,7 @@ const userModel = new mongoose.Schema({
         }],
         history: [{
             type: mongoose.Schema.Types.ObjectId,
-            ref: "Orders",
+            ref: "hist",
         }],
         blockedBy:[{
             type:mongoose.Schema.Types.ObjectId,

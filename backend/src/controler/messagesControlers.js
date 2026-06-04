@@ -1,5 +1,5 @@
 import {Messages} from "../models/messagesModel.js";
-// import cloudinary from "../library/cloud.js";
+import cloudinary from "../library/cloud.js";
 import {User} from "../models/userModel.js";
 // import { io } from "socket.io-client";
 import { getReceiverSocketId, io } from "../library/socket.js";
@@ -7,14 +7,14 @@ export const createMessage = async (req, res) => {
     try {
         const myId = req.user?._id?.toString();
         const hisId = req.params?.id;
-        const { text } = req.body;
+        const { text, image } = req.body;
 
         if (!myId || !hisId) {
             return res.status(400).json({ msg: "Invalid sender or receiver ID." });
         }
 
-        if (!text || text.trim() === "") {
-            return res.status(400).json({ msg: "Message text cannot be empty." });
+        if ((!text || text.trim() === "") && !image) {
+            return res.status(400).json({ msg: "Message content cannot be empty." });
         }
 
         const [myData, hisData] = await Promise.all([
@@ -30,10 +30,21 @@ export const createMessage = async (req, res) => {
             User.updateOne({ _id: hisId }, { $addToSet: { messagesBar: myId } })
         ]);
 
+        let imageUrl = "";
+        if (image) {
+            const result = await cloudinary.uploader.upload(image, {
+                folder: "bake2biz_messages",
+                format: "webp",
+                transformation: [{ quality: "auto:good", fetch_format: "webp" }],
+            });
+            imageUrl = result.secure_url;
+        }
+
         const newMessage = new Messages({
             senderId: myId,
             receiverId: hisId,
-            text,
+            text: text || "",
+            image: imageUrl || undefined,
         });
 
         await newMessage.save();
