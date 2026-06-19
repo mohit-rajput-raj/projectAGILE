@@ -15,7 +15,7 @@ import "../coustomStyles/person.css";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { MdOutlineVerified } from "react-icons/md";
 import userPic from "./user.jpg";
-import '../coustomStyles/NAV.css'
+import '../coustomStyles/Nav.css'
 import { useDashBoardStore } from "../Store/dashBoardStore";
 import { useAuthStore } from "../Store/AuthStore";
 import { useHomeStore } from "../Store/homeStore";

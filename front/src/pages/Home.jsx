@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import { useQuery } from "@tanstack/react-query";
 import "../coustomStyles/home.css";
-import "../coustomStyles/compo.css";
+import "../coustomStyles/Compo.css";
 import { ProfileComponent } from "../components/profileCard";
 import { useNavigate, Link } from "react-router-dom";
 import { IoSearchSharp } from "react-icons/io5";
