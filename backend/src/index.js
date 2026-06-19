@@ -29,9 +29,13 @@ dotenv.config();
 const Port = process.env.PORT || 3000;
 import {connectDB} from "./library/db.js";
 connectDB();    
-if(process.env.NODE_ENV !=='production'){
+
+// if(process.env.NODE_ENV ==='production'){
 app.use(cors({origin: process.env.FRONT_URL,credentials: true,}));
-}
+// }
+// else{
+//     app.use(cors({origin: process.env.FRONT_URL_LOCAL,credentials: true,}));
+// }
 app.use(cookieParser());
 app.use(express.json());
 // app.get('/',(req,res)=>{res.send('Hello World bhai saab');})
